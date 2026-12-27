@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Arqvella CMS</title>
+    <link rel="stylesheet" href="/admin/assets/admin.css" />
+    <script src="/admin/assets/admin.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <a href="/admin/" class="admin-brand"
+        ><img src="/assets/logo.svg" alt="" /><span
+          >ARQVELLA<small>Site management</small></span
+        ></a
+      >
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav id="admin-navigation">
+        <button data-panel="overview" class="active">
+          ▤ <span>Overview</span></button
+        ><button data-panel="properties">⌂ <span>Properties</span></button
+        ><button data-panel="bookings">◷ <span>Viewings</span></button
+        ><button data-panel="reservations">◇ <span>Reservations</span></button
+        ><button data-panel="enquiries">✉ <span>Enquiries</span></button>
+        <div class="sidebar-label">WEBSITE</div>
+        <button data-panel="pages">▧ <span>Pages & SEO</span></button
+        ><button data-panel="content">✎ <span>Homepage editor</span></button
+        ><button data-panel="media">▣ <span>Media library</span></button
+        ><button data-panel="branding">
+          ◉ <span>Brand & appearance</span>
+        </button>
+        <div class="sidebar-label">SETTINGS</div>
+        <button data-panel="integrations">⌘ <span>Pixels & SMTP</span></button
+        ><button data-panel="pricing">◎ <span>Pricing & booking</span></button
+        ><button data-panel="audit">☷ <span>Activity & backup</span></button>
+      </nav>
+      <a href="/" target="_blank" rel="noopener" class="view-site"
+        >View public website</a
+      ><button id="logout" class="logout">Sign out</button>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <button
+          id="admin-menu"
+          class="icon-button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div>
+          <span class="crumb">Arqvella Estates / CMS</span>
+          <h1 id="panel-title">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span id="mode-badge" class="badge">Portfolio mode</span
+          ><a href="/" target="_blank" rel="noopener" class="button secondary"
+            >View site</a
+          >
+        </div>
+      </header>
+      <div id="alert" role="status" aria-live="polite"></div>
+      <div id="panel" class="panel"><p>Loading site management…</p></div>
+    </main>
+    <dialog id="editor-dialog">
+      <div id="editor-content"></div>
+      <button
+        type="button"
+        id="dialog-close"
+        class="close"
+        aria-label="Close editor"
+      >
+        ×
+      </button>
+    </dialog>
+  </body>
+</html>

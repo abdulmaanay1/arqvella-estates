@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171c18" />
+    <meta
+      name="description"
+      content="Arqvella Estates, a luxury real estate website concept. Explore curated homes, filter sample listings and discover architectural living."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Arqvella Estates | A Higher Standard of Home</title>
+    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/photos/hero.jpg" as="image" />
+    <link
+      rel="preload"
+      href="/assets/fonts/cormorant.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+    <script type="module" src="/cms-public.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <header class="header" id="top">
+      <div class="nav-wrap">
+        <a class="brand" href="#top" aria-label="Arqvella Estates home"
+          ><img src="/assets/logo.svg" alt="" width="49" height="49" /><span
+            >ARQVELLA<small>ESTATES</small></span
+          ></a
+        >
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="/" class="primary-home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#properties">Properties</a>
+          <a href="#communities">Communities</a>
+          <a href="#journal">Journal</a>
+          <button
+            id="nav-saved"
+            class="nav-save"
+            type="button"
+            aria-label="View saved properties"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20.2 8.1c0 4.7-8.2 9.8-8.2 9.8S3.8 12.8 3.8 8.1a4.5 4.5 0 0 1 8.2-2.6 4.5 4.5 0 0 1 8.2 2.6Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+              /></svg
+            ><span id="saved-count">0</span>
+          </button>
+          <a class="btn btn-outline nav-cta" href="#contact">Contact Us</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-image">
+          <img
+            src="/assets/photos/hero.jpg"
+            alt="Contemporary stone house with calm private courtyard and swimming pool at sunset"
+            width="2000"
+            height="1333"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-shade"></div>
+        <div class="wrap hero-inner">
+          <p class="eyebrow hero-kicker">
+            <span class="tiny-diamond"></span> DUBAI · LUXURY REAL ESTATE
+          </p>
+          <h1>A higher standard<br />of <span>home.</span></h1>
+          <p class="hero-lead">
+            Discover exceptional spaces, remarkable architecture and a more
+            considered way to find your next address.
+          </p>
+          <div class="hero-actions">
+            <a href="#properties" class="btn btn-gold">Explore properties</a
+            ><a href="#about" class="btn btn-ghost">Discover the experience</a>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span class="caption-index">01 / 03</span
+          ><span
+            >THE SIGNATURE COLLECTION<br /><small
+              >Architecture · Design · Lifestyle</small
+            ></span
+          >
+        </div>
+        <div class="hero-pager" aria-label="Featured images">
+          <button
+            type="button"
+            class="active"
+            data-slide="0"
+            aria-label="First featured image"
+            aria-pressed="true"
+          ></button
+          ><button
+            type="button"
+            data-slide="1"
+            aria-label="Second featured image"
+            aria-pressed="false"
+          ></button
+          ><button
+            type="button"
+            data-slide="2"
+            aria-label="Third featured image"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </section>
+      <section class="finder" aria-label="Property search">
+        <div class="wrap finder-inner">
+          <form id="property-search" class="finder-form">
+            <div class="finder-title">
+              <span class="eyebrow">FIND YOUR ADDRESS</span
+              ><strong>Property search</strong>
+            </div>
+            <label
+              >I'm looking to<select id="purpose">
+                <option value="All">Buy or rent</option>
+                <option value="Buy">Buy a property</option>
+                <option value="Rent">Rent a property</option>
+              </select></label
+            >
+            <label
+              >Community<select id="area">
+                <option value="">All areas</option>
+                <option>Dubai Hills</option>
+                <option>Palm Jumeirah</option>
+                <option>Dubai Marina</option>
+                <option>Downtown Dubai</option>
+                <option>Al Barari</option>
+              </select></label
+            >
+            <label
+              >Property type<select id="type">
+                <option value="">All types</option>
+                <option>Villa</option>
+                <option>Apartment</option>
+                <option>Penthouse</option>
+              </select></label
+            >
+            <label
+              >Budget (AED)<select id="budget">
+                <option value="">Any budget</option>
+                <option value="250000">Up to 250,000</option>
+                <option value="650000">Up to 650,000</option>
+                <option value="5000000">Up to 5M</option>
+                <option value="8000000">Up to 8M</option>
+                <option value="15000000">Up to 15M</option>
+              </select></label
+            >
+            <button class="btn btn-dark search-button" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle
+                  cx="10.5"
+                  cy="10.5"
+                  r="6.5"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+                <path
+                  d="m16 16 5 5"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                /></svg
+              >Search
+            </button>
+          </form>
+        </div>
+      </section>
+      <section class="intro section" id="about">
+        <div class="wrap intro-grid">
+          <div class="eyebrow reveal">A DISTINCTIVE APPROACH</div>
+          <div class="reveal">
+            <h2>Exceptional homes.<br />Thoughtful discovery.</h2>
+            <p class="intro-text">
+              A home is more than an address. It is the space where life
+              unfolds. Discover considered architecture, remarkable locations
+              and beautifully presented residences, with the details that matter
+              to your search.
+            </p>
+          </div>
+          <div class="intro-stamp reveal">
+            <img src="/assets/logo.svg" alt="" width="70" height="70" /><span
+              >CONSIDERED<br />LIVING</span
+            >
+          </div>
+        </div>
+        <div class="wrap intro-values reveal">
+          <span>Private residences</span><span>Contemporary architecture</span
+          ><span>Remarkable locations</span><span>Curated living</span>
+        </div>
+      </section>
+      <section class="section listings" id="properties">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">THE COLLECTION</p>
+              <h2>Find a place<br />worth coming home to.</h2>
+            </div>
+            <p>
+              Explore beautiful villas, penthouses and city residences. Refine
+              your search, shortlist favourites and compare the homes that catch
+              your eye.
+            </p>
+          </div>
+          <div class="listing-toolbar">
+            <div class="tabs" role="group" aria-label="Listing type">
+              <button type="button" class="selected" data-purpose="All">
+                All properties</button
+              ><button type="button" data-purpose="Buy">For sale</button
+              ><button type="button" data-purpose="Rent">For rent</button
+              ><button type="button" id="saved-only" aria-pressed="false">
+                Saved
+              </button>
+            </div>
+            <label class="sort-label"
+              >Sort by<select id="sort">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="size">Largest first</option>
+              </select></label
+            >
+          </div>
+          <div class="advanced-bar">
+            <div class="advanced-search">
+              <label for="keyword">Search properties</label
+              ><input
+                id="keyword"
+                type="search"
+                placeholder="Property name, community, features…"
+              />
+            </div>
+            <div class="advanced-beds">
+              <label for="beds">Bedrooms</label
+              ><select id="beds">
+                <option value="">Any bedrooms</option>
+                <option value="2">2+ bedrooms</option>
+                <option value="3">3+ bedrooms</option>
+                <option value="4">4+ bedrooms</option>
+                <option value="5">5+ bedrooms</option>
+                <option value="6">6+ bedrooms</option>
+              </select>
+            </div>
+            <button
+              class="btn btn-dark comparison-toolbar"
+              type="button"
+              id="open-compare"
+              disabled
+            >
+              Compare <span id="compare-count">0</span>
+            </button>
+          </div>
+          <div
+            class="active-filters"
+            id="active-filters"
+            aria-label="Active property filters"
+            hidden
+          ></div>
+          <div class="results-meta">
+            <p id="results-count" aria-live="polite">Loading properties…</p>
+            <button type="button" class="link-btn" id="reset-filters">
+              Reset filters
+            </button>
+          </div>
+          <div id="property-grid" class="property-grid"></div>
+          <div class="listing-notice">
+            Showcase listings: property names, prices, specifications and
+            availability are illustrative. Photographs are visual references,
+            not actual offers for sale or rent.
+          </div>
+        </div>
+      </section>
+      <section class="spotlight section-dark">
+        <div class="spotlight-photo reveal">
+          <img
+            src="/assets/photos/terrace.jpg"
+            alt="Luxury modern villa at sunset with infinity pool and outdoor terrace"
+            width="1400"
+            height="934"
+            loading="lazy"
+          />
+        </div>
+        <div class="spotlight-content reveal">
+          <p class="eyebrow">RESIDENCE IN FOCUS</p>
+          <h2>Architecture<br />meets atmosphere.</h2>
+          <p>
+            The Noor Pavilion brings the art of indoor-outdoor living into
+            focus: dramatic glass, expansive terraces and an infinity pool that
+            meets the horizon.
+          </p>
+          <div class="spotlight-specs">
+            <div><strong>6</strong><span>Bedrooms</span></div>
+            <div><strong>7,800</strong><span>Sq. ft.</span></div>
+            <div><strong>12.2M</strong><span>AED</span></div>
+          </div>
+          <button type="button" class="btn btn-gold" data-view="noor-pavilion">
+            Explore the residence
+          </button>
+        </div>
+      </section>
+      <section class="section communities" id="communities">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">EXPLORE THE CITY</p>
+              <h2>Location is a lifestyle.</h2>
+            </div>
+            <p>
+              Browse different neighbourhoods to imagine the places,
+              architecture and surroundings that best suit your way of life.
+            </p>
+          </div>
+          <div class="community-grid">
+            <button
+              type="button"
+              class="community-card reveal"
+              data-community="Palm Jumeirah"
+            >
+              <img
+                src="/assets/photos/palm.jpg"
+                alt="Aerial photograph of Dubai's Palm Jumeirah coastline"
+                width="1200"
+                height="800"
+                loading="lazy"
+              /><span
+                ><small>WATERFRONT</small><strong>Palm Jumeirah</strong
+                ><span class="community-link">Discover properties</span></span
+              >
+            </button>
+            <button
+              type="button"
+              class="community-card reveal"
+              data-community="Dubai Marina"
+            >
+              <img
+                src="/assets/photos/marina.jpg"
+                alt="Dubai Marina skyline across the water"
+                width="1200"
+                height="800"
+                loading="lazy"
+              /><span
+                ><small>MARINA LIVING</small><strong>Dubai Marina</strong
+                ><span class="community-link">Discover properties</span></span
+              >
+            </button>
+            <button
+              type="button"
+              class="community-card reveal"
+              data-community="Downtown Dubai"
+            >
+              <img
+                src="/assets/photos/downtown.jpg"
+                alt="Burj Khalifa in the Dubai city skyline"
+                width="1200"
+                height="1800"
+                loading="lazy"
+              /><span
+                ><small>URBAN LIVING</small><strong>Downtown Dubai</strong
+                ><span class="community-link">Discover properties</span></span
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="section editorial">
+        <div class="wrap editorial-grid">
+          <div class="editorial-img reveal">
+            <img
+              src="/assets/photos/interior.jpg"
+              alt="A minimalist interior with natural light, timber and clean lines"
+              width="1400"
+              height="934"
+              loading="lazy"
+            /><span>DESIGN THAT FEELS LIKE HOME</span>
+          </div>
+          <div class="editorial-copy reveal">
+            <p class="eyebrow">LIVING WITH INTENTION</p>
+            <h2>Space to breathe.<br />Room to belong.</h2>
+            <p>
+              True luxury can be beautifully understated. Light, proportion,
+              materials and the way a space supports everyday life matter as
+              much as the address itself.
+            </p>
+            <div class="detail-lines">
+              <div>
+                <span>Natural light</span
+                ><small>Consider the way a home changes through the day.</small>
+              </div>
+              <div>
+                <span>Material quality</span
+                ><small>Look closely at finishes and craftsmanship.</small>
+              </div>
+              <div>
+                <span>Everyday flow</span
+                ><small
+                  >Space should work for the life you actually live.</small
+                >
+              </div>
+            </div>
+            <a href="#properties" class="btn btn-dark">Find your space</a>
+          </div>
+        </div>
+      </section>
+      <section class="section services">
+        <div class="wrap">
+          <div class="center-head reveal">
+            <p class="eyebrow">A COMPLETE EXPERIENCE</p>
+            <h2>Every detail considered.</h2>
+            <p>
+              Discover a thoughtfully organised property experience, from
+              finding the right home to making a confident next step.
+            </p>
+          </div>
+          <div class="service-grid">
+            <article class="service reveal">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path
+                  d="M7 24 24 9l17 15v17H7V24ZM18 41V28h12v13"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+              </svg>
+              <h3>Buy a residence</h3>
+              <p>
+                Find spaces tailored to your needs, compare layouts and explore
+                details.
+              </p>
+              <button class="link-btn" type="button" data-purpose-link="Buy">
+                Browse homes for sale
+              </button>
+            </article>
+            <article class="service reveal">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle
+                  cx="17"
+                  cy="17"
+                  r="9"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="m24 24 17 17m-6-6-5 5m0-10-5 5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+              </svg>
+              <h3>Find a rental</h3>
+              <p>
+                Explore apartments or villas through location, type and budget
+                filters.
+              </p>
+              <button class="link-btn" type="button" data-purpose-link="Rent">
+                Browse rentals
+              </button>
+            </article>
+            <article class="service reveal">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path
+                  d="M7 40V11M7 40h34M13 32l8-11 8 6 12-16M32 11h9v9"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+              </svg>
+              <h3>Property planning</h3>
+              <p>
+                Define your priorities and understand the characteristics worth
+                comparing.
+              </p>
+              <a class="link-btn" href="#process">Explore the journey</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section-dark process" id="process">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">YOUR PROPERTY JOURNEY</p>
+              <h2>Clarity at every step.</h2>
+            </div>
+            <p>
+              Take a considered approach to finding a home: from an initial
+              shortlist through the questions that matter before a viewing.
+            </p>
+          </div>
+          <div class="process-grid">
+            <article class="reveal">
+              <span>01</span>
+              <h3>Discover</h3>
+              <p>Choose location, budget and preferred property type.</p>
+            </article>
+            <article class="reveal">
+              <span>02</span>
+              <h3>Shortlist</h3>
+              <p>Save the homes you like and explore their details.</p>
+            </article>
+            <article class="reveal">
+              <span>03</span>
+              <h3>View</h3>
+              <p>Request a viewing for your selected residence.</p>
+            </article>
+            <article class="reveal">
+              <span>04</span>
+              <h3>Decide</h3>
+              <p>Compare essentials before taking the next step.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section advisory">
+        <div class="wrap advisory-grid">
+          <div class="advisory-copy reveal">
+            <p class="eyebrow">THE PERSONAL TOUCH</p>
+            <h2>More than<br />a property search.</h2>
+            <p>
+              Finding the right home is personal. Put your priorities first,
+              explore detailed property information and create a shortlist that
+              reflects your lifestyle.
+            </p>
+            <ul>
+              <li>Explore homes based on your preferences</li>
+              <li>Save and compare your personal shortlist</li>
+              <li>Request a viewing for a favourite property</li>
+            </ul>
+            <a href="#contact" class="btn btn-dark">Start a conversation</a>
+          </div>
+          <div class="advisory-image reveal">
+            <img
+              src="/assets/photos/adviser.jpg"
+              alt="Illustrative photograph of an adviser showing a potential buyer around a home"
+              width="1200"
+              height="800"
+              loading="lazy"
+            /><span>THE VIEWING EXPERIENCE</span>
+          </div>
+        </div>
+      </section>
+      <section class="section journal" id="journal">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">THE ARQVELLA JOURNAL</p>
+              <h2>Explore, learn, imagine.</h2>
+            </div>
+            <p>
+              Thoughtful editorial guides for the decisions that shape your next
+              address.
+            </p>
+          </div>
+          <div class="journal-grid">
+            <article class="journal-card reveal">
+              <img
+                src="/assets/photos/architecture.jpg"
+                alt="Contemporary stone house facade and landscaped entrance"
+                width="1200"
+                height="800"
+                loading="lazy"
+              />
+              <div>
+                <span class="eyebrow">DESIGN</span>
+                <h3>What makes a home feel exceptional?</h3>
+                <p>Architecture, natural light and a practical floor plan.</p>
+                <button class="link-btn" type="button" data-article="design">
+                  Read the guide
+                </button>
+              </div>
+            </article>
+            <article class="journal-card reveal">
+              <img
+                src="/assets/photos/marina.jpg"
+                alt="Modern city skyline over a calm waterfront"
+                width="1200"
+                height="800"
+                loading="lazy"
+              />
+              <div>
+                <span class="eyebrow">COMMUNITIES</span>
+                <h3>Choosing the right neighbourhood</h3>
+                <p>
+                  Balance daily convenience, privacy and the experience of a
+                  place.
+                </p>
+                <button class="link-btn" type="button" data-article="location">
+                  Read the guide
+                </button>
+              </div>
+            </article>
+            <article class="journal-card reveal">
+              <img
+                src="/assets/photos/pool.jpg"
+                alt="A luxury stone home opening to a private pool"
+                width="1200"
+                height="779"
+                loading="lazy"
+              />
+              <div>
+                <span class="eyebrow">VIEWINGS</span>
+                <h3>Questions to ask before a viewing</h3>
+                <p>Explore the details beyond photography and presentation.</p>
+                <button class="link-btn" type="button" data-article="viewing">
+                  Read the guide
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section faq" id="faq">
+        <div class="wrap faq-grid">
+          <div class="reveal">
+            <p class="eyebrow">FREQUENTLY ASKED</p>
+            <h2>Good questions.<br />Clear answers.</h2>
+            <p>
+              Discover how to explore, shortlist and compare the property
+              collection.
+            </p>
+          </div>
+          <div class="faq-list reveal">
+            <details>
+              <summary>Are the showcased listings live?</summary>
+              <p>
+                These are portfolio showcase listings, not live inventory.
+                Names, prices and details are fictional examples, and
+                photographs are licensed visual references.
+              </p>
+            </details>
+            <details>
+              <summary>Can I filter the property collection?</summary>
+              <p>
+                Yes. Filter by buy or rent, community, property type, budget,
+                bedrooms or keyword. Sort by price or size.
+              </p>
+            </details>
+            <details>
+              <summary>Where can I find saved properties?</summary>
+              <p>
+                Select a heart on a property card. Open Saved in the listing
+                toolbar or the heart icon in the navigation. Your shortlist
+                stays in your browser.
+              </p>
+            </details>
+            <details>
+              <summary>Can I compare several properties?</summary>
+              <p>
+                Select Compare on up to three property cards. View their prices,
+                location, bedrooms, size and features side by side.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section-dark contact" id="contact">
+        <div class="contact-bg"></div>
+        <div class="wrap contact-grid">
+          <div class="reveal">
+            <p class="eyebrow">YOUR NEXT ADDRESS</p>
+            <h2>Something extraordinary<br />starts here.</h2>
+            <p>
+              Find the residence that feels right for you. Share your property
+              preferences and the home you are interested in.
+            </p>
+            <div class="contact-note">
+              <img src="/assets/logo.svg" width="38" height="38" alt="" /><span
+                >Arqvella Estates<br /><small
+                  >Exceptional spaces. Considered living.</small
+                ></span
+              >
+            </div>
+          </div>
+          <form id="enquiry-form" class="enquiry-form reveal">
+            <h3>Request a viewing</h3>
+            <p>Tell us a little about your ideal home.</p>
+            <label
+              >Name<input
+                type="text"
+                name="name"
+                required
+                maxlength="100"
+                placeholder="Your name" /></label
+            ><label
+              >Email<input
+                type="email"
+                name="email"
+                required
+                maxlength="150"
+                placeholder="you@example.com" /></label
+            ><label
+              >Preferred residence<select name="property" id="enquiry-property">
+                <option value="">I'm still exploring</option>
+              </select></label
+            ><label
+              >Tell us what you're looking for<textarea
+                name="message"
+                rows="3"
+                maxlength="600"
+                placeholder="Location, bedrooms or preferences…"
+              ></textarea></label
+            ><label class="checkbox"
+              ><input type="checkbox" name="consent" required /> I understand
+              that this showcase form does not send a real viewing
+              request.</label
+            ><button class="btn btn-gold" type="submit">
+              Request a viewing
+            </button>
+            <p id="enquiry-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="#top"
+            ><img src="/assets/logo.svg" alt="" width="50" height="50" /><span
+              >ARQVELLA<small>ESTATES</small></span
+            ></a
+          >
+          <p>
+            Distinctive architecture, remarkable locations and a more considered
+            property search.
+          </p>
+        </div>
+        <div>
+          <h3>Properties</h3>
+          <button class="footer-link" data-purpose-link="Buy">Buy</button
+          ><button class="footer-link" data-purpose-link="Rent">Rent</button
+          ><button class="footer-link" id="footer-saved">
+            Saved properties</button
+          ><a href="#properties">The collection</a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#communities">Communities</a><a href="#about">Our approach</a
+          ><a href="#journal">Journal</a><a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Explore the collection or request a viewing.</p>
+          <a href="#contact">Request a viewing</a><a href="#top">Back to top</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span
+          >© <span id="year"></span> Arqvella Estates · Portfolio concept</span
+        ><span
+          >Portfolio showcase · Illustrative properties · No actual offers</span
+        >
+      </div>
+    </footer>
+    <dialog
+      id="property-dialog"
+      class="property-dialog"
+      aria-labelledby="property-dialog-title"
+    >
+      <div class="dialog-content" id="property-dialog-content"></div>
+      <button
+        class="dialog-close"
+        aria-label="Close property details"
+        type="button"
+        data-close
+      >
+        ×
+      </button>
+    </dialog>
+    <dialog
+      id="article-dialog"
+      class="article-dialog"
+      aria-labelledby="article-title"
+    >
+      <div class="article-content">
+        <p class="eyebrow">THE ARQVELLA JOURNAL</p>
+        <h2 id="article-title"></h2>
+        <div id="article-body"></div>
+        <button class="btn btn-dark" data-close type="button">
+          Close guide
+        </button>
+      </div>
+      <button
+        class="dialog-close"
+        type="button"
+        data-close
+        aria-label="Close guide"
+      >
+        ×
+      </button>
+    </dialog>
+    <aside
+      id="compare-tray"
+      class="compare-tray"
+      hidden
+      aria-label="Selected properties to compare"
+    >
+      <div class="compare-tray-inner">
+        <div>
+          <strong>Compare properties</strong>
+          <p id="compare-tray-count">Select up to 3 properties.</p>
+        </div>
+        <div id="compare-tray-items"></div>
+        <div class="compare-tray-actions">
+          <button id="clear-compare" class="link-btn" type="button">
+            Clear</button
+          ><button
+            id="compare-tray-open"
+            class="btn btn-gold"
+            type="button"
+            disabled
+          >
+            View comparison
+          </button>
+        </div>
+      </div>
+    </aside>
+    <dialog
+      id="compare-dialog"
+      class="compare-dialog"
+      aria-labelledby="compare-title"
+    >
+      <div class="compare-dialog-content">
+        <p class="eyebrow">YOUR SHORTLIST</p>
+        <h2 id="compare-title">Compare properties</h2>
+        <p class="compare-description">Explore key details side by side.</p>
+        <div id="comparison-grid"></div>
+        <p class="dialog-notice">
+          Showcase details and prices are illustrative.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="dialog-close"
+        aria-label="Close comparison"
+        data-close
+      >
+        ×
+      </button>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

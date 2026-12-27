@@ -1,0 +1,160 @@
+[
+  {
+    "id": "serene-court",
+    "name": "Serene Court Villa",
+    "type": "Villa",
+    "area": "Dubai Hills",
+    "purpose": "Buy",
+    "price": 7850000,
+    "beds": 5,
+    "baths": 6,
+    "size": 6200,
+    "image": "hero.jpg",
+    "alt": "A stone villa courtyard with a pool at dusk",
+    "tag": "Signature collection",
+    "description": "A private courtyard, warm stone finishes and an expansive entertaining terrace define this five-bedroom villa.",
+    "features": [
+      "Private pool",
+      "Landscaped courtyard",
+      "Open-plan living",
+      "Covered parking"
+    ]
+  },
+  {
+    "id": "noor-pavilion",
+    "name": "The Noor Pavilion",
+    "type": "Villa",
+    "area": "Palm Jumeirah",
+    "purpose": "Buy",
+    "price": 12200000,
+    "beds": 6,
+    "baths": 7,
+    "size": 7800,
+    "image": "terrace.jpg",
+    "alt": "Contemporary glass villa with an infinity pool in evening light",
+    "tag": "Waterfront collection",
+    "description": "A sculptural residence designed around generous terraces, scenic views and a seamless connection between inside and out.",
+    "features": [
+      "Infinity pool",
+      "Terrace",
+      "Floor-to-ceiling windows",
+      "Guest suite"
+    ]
+  },
+  {
+    "id": "horizon-loft",
+    "name": "Horizon Loft",
+    "type": "Penthouse",
+    "area": "Dubai Marina",
+    "purpose": "Buy",
+    "price": 4950000,
+    "beds": 3,
+    "baths": 4,
+    "size": 3150,
+    "image": "penthouse.jpg",
+    "alt": "Bright penthouse living area with panoramic windows",
+    "tag": "City collection",
+    "description": "A light-filled penthouse with a quiet neutral palette, wide windows and space for dining, working and relaxing.",
+    "features": [
+      "Panoramic windows",
+      "Open-plan lounge",
+      "Private balcony",
+      "Concierge"
+    ]
+  },
+  {
+    "id": "meridian-suite",
+    "name": "Meridian Residence",
+    "type": "Apartment",
+    "area": "Downtown Dubai",
+    "purpose": "Rent",
+    "price": 245000,
+    "beds": 2,
+    "baths": 3,
+    "size": 1860,
+    "image": "apart.jpg",
+    "alt": "Elegant apartment with spacious seating and dining area",
+    "tag": "City collection",
+    "description": "An elegant apartment designed around generous social areas, sophisticated finishes and the conveniences of city living.",
+    "features": [
+      "Fitted kitchen",
+      "Two en-suite rooms",
+      "Spacious lounge",
+      "Parking"
+    ]
+  },
+  {
+    "id": "olive-house",
+    "name": "Olive House",
+    "type": "Villa",
+    "area": "Al Barari",
+    "purpose": "Buy",
+    "price": 6800000,
+    "beds": 4,
+    "baths": 5,
+    "size": 5100,
+    "image": "architecture.jpg",
+    "alt": "Minimalist villa exterior with stone walls and an olive tree",
+    "tag": "Garden collection",
+    "description": "Natural materials and a sheltered garden define this contemporary four-bedroom residence.",
+    "features": ["Garden", "Stone facade", "Family living", "Private study"]
+  },
+  {
+    "id": "azure-apartment",
+    "name": "Azure Apartment",
+    "type": "Apartment",
+    "area": "Dubai Marina",
+    "purpose": "Rent",
+    "price": 165000,
+    "beds": 2,
+    "baths": 2,
+    "size": 1450,
+    "image": "interior.jpg",
+    "alt": "Contemporary minimalist apartment with an open kitchen",
+    "tag": "Rent collection",
+    "description": "A refined apartment with clean lines, practical storage and a bright open kitchen for everyday living.",
+    "features": [
+      "Open kitchen",
+      "Two bedrooms",
+      "Contemporary interiors",
+      "Parking"
+    ]
+  },
+  {
+    "id": "glass-residence",
+    "name": "The Glass Residence",
+    "type": "Villa",
+    "area": "Dubai Hills",
+    "purpose": "Rent",
+    "price": 620000,
+    "beds": 4,
+    "baths": 5,
+    "size": 4650,
+    "image": "glasshouse.jpg",
+    "alt": "Modern glass home reflecting a landscaped pool",
+    "tag": "Garden collection",
+    "description": "A contemporary villa with glass walls and an intimate outdoor entertaining space.",
+    "features": ["Pool", "Private garden", "Modern glazing", "Guest room"]
+  },
+  {
+    "id": "alto-residence",
+    "name": "Alto Residence",
+    "type": "Villa",
+    "area": "Palm Jumeirah",
+    "purpose": "Buy",
+    "price": 9400000,
+    "beds": 5,
+    "baths": 6,
+    "size": 5800,
+    "image": "pavilion.jpg",
+    "alt": "A modern hillside villa and blue infinity pool",
+    "tag": "Signature collection",
+    "description": "A striking modern home built around natural sunlight and a poolside living experience.",
+    "features": [
+      "Infinity pool",
+      "Private terrace",
+      "Open living areas",
+      "Generous bedrooms"
+    ]
+  }
+]
